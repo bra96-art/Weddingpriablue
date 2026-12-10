@@ -177,11 +177,27 @@ window.bukaAmplop=()=>{$('popupAmplop').style.display='flex'};
 window.tutupAmplop=()=>{$('popupAmplop').style.display='none'};
 window.salin=id=>{navigator.clipboard.writeText($(id).textContent.trim());alert('Tersalin')};
 window.saveKalender=()=>{
+  let old=document.getElementById('popKalender');
+  if(old) old.remove();
+  let box=document.createElement('div');
+  box.id='popKalender';
+  box.style.cssText='position:fixed;inset:0;background:rgba(15,76,129,.65);z-index:4000;display:flex;align-items:center;justify-content:center;padding:20px';
+  box.innerHTML=`<div style="background:#fff;border-radius:20px;padding:24px 18px;max-width:420px;width:100%;text-align:center;border:2px solid #c9a86a;box-shadow:0 20px 40px rgba(0,0,0,.3)"><h2 style="color:#1e4a6b;margin-bottom:6px">Simpan ke Kalender</h2><p style="font-size:13px;color:#5a6b7d;margin-bottom:14px">Pilih cara simpennya, tamu tinggal klik 1 aja</p><button onclick="saveGoogle()" style="display:block;width:100%;background:linear-gradient(135deg,#0f4c81,#1e6fb8);color:#fff;border:none;padding:14px;border-radius:14px;font-weight:700;margin-bottom:10px;cursor:pointer">📅 Simpan ke Google Calendar</button><button onclick="saveIcs()" style="display:block;width:100%;background:#fff;color:#1e4a6b;border:2px solid #c9a86a;padding:14px;border-radius:14px;font-weight:700;margin-bottom:10px;cursor:pointer">📱 Simpan ke Kalender HP</button><button onclick="document.getElementById('popKalender').remove()" style="background:#555;color:#fff;border:none;padding:10px 20px;border-radius:999px;cursor:pointer">Tutup</button></div>`;
+  document.body.appendChild(box);
+  box.addEventListener('click',e=>{if(e.target===box)box.remove()});
+};
+window.saveGoogle=()=>{
+  document.getElementById('popKalender')?.remove();
   let start='20261220T020000Z', end='20261220T040000Z';
   let text=encodeURIComponent('Pernikahan Embra & Novi');
   let details=encodeURIComponent('Akad Nikah Embra & Novi. Acara di Kediaman Mempelai Wanita.');
   let loc=encodeURIComponent((cfg.tempatAkad||'')+' '+(cfg.alamatAkad||''));
   window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text='+text+'&dates='+start+'/'+end+'&details='+details+'&location='+loc,'_blank');
+};
+window.saveIcs=()=>{
+  document.getElementById('popKalender')?.remove();
+  let d=new Date('2026-12-20T09:00:00+07:00'),f=x=>x.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z',end=new Date(d.getTime()+7200000),ics='BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nUID:'+Date.now()+'@undangan\nDTSTAMP:'+f(new Date())+'\nDTSTART:'+f(d)+'\nDTEND:'+f(end)+'\nSUMMARY:Pernikahan Embra & Novi\nLOCATION:'+(cfg.tempatAkad||'')+' '+(cfg.alamatAkad||'')+'\nEND:VEVENT\nEND:VCALENDAR',b=new Blob([ics],{type:'text/calendar'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='pernikahan.ics';document.body.appendChild(a);a.click();a.remove();
+  alert('File terdownload, buka file pernikahan.ics nya terus klik Tambah ke Kalender ya bro');
 };
 window.pilihHadir=(v,b)=>{$('hadir').value=v;document.querySelectorAll('.hadirBtn').forEach(x=>x.classList.remove('pilih'));b.classList.add('pilih')};
 window.kirim=async()=>{let n=$('nama').value.trim(),u=$('ucapan').value.trim();if(!n||!u)return alert('Isi nama & ucapan');await addDoc(collection(db,"tamu"),{nama:n,hadir:$('hadir').value,ucapan:u,waktu:new Date().toLocaleString('id-ID'),ts:Date.now()});$('ucapan').value='';alert('Makasih '+n)};
