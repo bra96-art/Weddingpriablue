@@ -113,6 +113,7 @@ input:focus,textarea:focus{outline:none;border-color:#1e6fb8}
 <h3>4. RESEPSI</h3><label>Tanggal Resepsi</label><input id="admTglResepsi"><label>Jam Resepsi</label><input id="admJamResepsi"><label>Tempat Resepsi</label><input id="admTempatResepsi"><label>Alamat Resepsi</label><input id="admAlamatResepsi"><label>Link Maps Resepsi</label><input id="admLinkResepsi">
 <h3>5. TEKS</h3><label>Cover Invite</label><textarea id="admCoverInvite" rows="2"></textarea><label>Home Invite</label><textarea id="admHomeInvite" rows="2"></textarea><label>Sambutan</label><textarea id="admSambutan" rows="3"></textarea><label>Kata Galeri</label><textarea id="admKataSimpel" rows="2"></textarea><label>Judul Buku Tamu</label><input id="admJudulBukuTamu"><label>Sub Buku Tamu</label><textarea id="admSubBukuTamu" rows="2"></textarea><label>Penutup Simpel</label><textarea id="admPenutupSimple" rows="2"></textarea><label>Penutup</label><textarea id="admPenutup" rows="3"></textarea><label>Terjemah Ayat</label><textarea id="admAyat" rows="3"></textarea>
 <h3>6. DANA</h3><label>Nomor DANA</label><input id="admDana"><label>a.n. DANA</label><input id="admDanaNama">
+<h3>7. BAGIKAN KE TAMU VIA WHATSAPP</h3><p class="hint">Paste 200 nama, 1 nama 1 baris. Abis itu klik Buat Link WA. Hapus di sini gak ngaruh ke Buku Tamu.</p><label>Daftar Nama Tamu</label><textarea id="daftarTamu" rows="6" placeholder="Ust.eris & partner&#10;Budi Santoso"></textarea><label>Pesan WA (bisa lu edit)</label><textarea id="pesanWA" rows="10"></textarea><button class="btn" onclick="buatLinkWA()">Buat Link WA</button><div id="hasilWA" style="margin-top:10px"></div>
 <button class="btn" onclick="simpanAdmin()">Simpan ke Firebase - Langsung ke Tamu</button><p class="hint">Buku tamu & hapus tamu ada di halaman undangan, tombol Hapus cuma muncul kalo buka ?admin=husain123</p></div>
 
 <div id="navBawah"><button class="active" onclick="ke('home',this)">⌂</button><button onclick="ke('couple',this)">♡</button><button onclick="ke('event',this)">◷</button><button onclick="ke('gallery',this)">▦</button><button onclick="ke('wishes',this)">✉</button><button onclick="ke('penutup',this)">✦</button></div><button id="adminBtn" onclick="bukaAdmin()">⚙</button><button id="musikBtn" onclick="toggleMusik()">♪</button><audio id="musik" loop preload="auto" src="lagu.mp3"></audio>
@@ -141,7 +142,6 @@ function applyCfg(){
  $('btnMapsResepsi').href=cfg.linkResepsi||'https://maps.app.goo.gl/onzofQmbudnGCfsD9';
  if(cfg.namaCover){$('judulCover').textContent=cfg.namaCover;$('namaHome').textContent=cfg.namaCover}
  $('namaTamu').textContent=q.get('to')||q.get('nama')||'Tamu Undangan';
- // isi panel
  const map={admNamaCover:'namaCover',admNamaPria:'namaPria',admOrtuPria:'ortuPria',admNamaWanita:'namaWanita',admOrtuWanita:'ortuWanita',admTglSyukuran:'tglSyukuran',admJamSyukuran:'jamSyukuran',admTempatSyukuran:'tempatSyukuran',admAlamatSyukuran:'alamatSyukuran',admLinkSyukuran:'linkSyukuran',admKetSyukuran:'ketSyukuran',admTglAkad:'tglAkad',admJamAkad:'jamAkad',admTempatAkad:'tempatAkad',admAlamatAkad:'alamatAkad',admLinkAkad:'linkAkad',admTglResepsi:'tglResepsi',admJamResepsi:'jamResepsi',admTempatResepsi:'tempatResepsi',admAlamatResepsi:'alamatResepsi',admLinkResepsi:'linkResepsi',admCoverInvite:'coverInvite',admHomeInvite:'homeInvite',admSambutan:'sambutan',admKataSimpel:'kataSimpel',admJudulBukuTamu:'judulBukuTamu',admSubBukuTamu:'subBukuTamu',admPenutupSimple:'penutupSimple',admPenutup:'penutup',admAyat:'ayat',admDana:'dana',admDanaNama:'danaNama'};
  for(let k in map){let e=$(k);if(e)e.value=cfg[map[k]]||''}
 }
@@ -168,4 +168,48 @@ let last=0;document.addEventListener('pointerdown',e=>{let n=Date.now();if(n-las
 for(let i=0;i<4;i++){let h=document.createElement('span');h.className='hujan';h.style.left=Math.random()*100+'vw';h.style.animationDuration=(1.2+Math.random()*0.8)+'s';h.style.animationDelay=(-Math.random()*2)+'s';h.style.opacity=0.35+Math.random()*0.3;document.body.appendChild(h)}
 let sliderGaleri=$('galeriSlider');function updateGaleri3D(){if(!sliderGaleri)return;let w=sliderGaleri.clientWidth*0.82+14,idx=Math.round(sliderGaleri.scrollLeft/w),ri=idx-1;if(ri<0)ri=4;if(ri>4)ri=0;document.querySelectorAll('#galeriSlider img').forEach((im,i)=>im.classList.toggle('aktif',i===idx));document.querySelectorAll('#galeriDots span').forEach((d,i)=>d.classList.toggle('aktif',i===ri))}let gt=false;function loopG(){if(gt)return;gt=true;requestAnimationFrame(()=>{gt=false;if(!sliderGaleri)return;let w=sliderGaleri.clientWidth*0.82+14,mx=sliderGaleri.scrollWidth-sliderGaleri.clientWidth;if(sliderGaleri.scrollLeft<=10)sliderGaleri.scrollLeft=w*5;else if(sliderGaleri.scrollLeft>=mx-10)sliderGaleri.scrollLeft=w;updateGaleri3D()})}if(sliderGaleri){sliderGaleri.addEventListener('scroll',()=>{clearTimeout(window._gt);window._gt=setTimeout(loopG,80)},{passive:true});addEventListener('resize',updateGaleri3D,{passive:true});setTimeout(()=>{sliderGaleri.scrollLeft=sliderGaleri.clientWidth*0.82+14;updateGaleri3D()},300)}
 document.querySelectorAll('.lembar').forEach(el=>['tl','tr','bl','br'].forEach(p=>{let d=document.createElement('div');d.className='fc '+p;el.appendChild(d)}));let cb=document.querySelector('.coverBox');if(cb)['tl','tr','bl','br'].forEach(p=>{let d=document.createElement('div');d.className='fc '+p;cb.appendChild(d)});
+window.buatLinkWA=function(){
+  const linkDasar='https://bra96-art.github.io/Weddingpriablue/?to=';
+  const template=document.getElementById('pesanWA');
+  if(!template.value){
+    template.value=`Undangan Embra & Novi
+
+Kepada Yth.
+Bapak/Ibu/Saudara/i
+
+{NAMA}
+
+Assalamualaikum Wr. Wb.
+
+Bismillahirahmanirrahim.
+Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i, teman sekaligus sahabat, untuk menghadiri acara pernikahan kami:
+
+Muhammad Husen
+&
+Siti Noviyani
+
+Berikut link untuk info lengkap dari acara kami :
+{LINK}
+
+Merupakan suatu kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan untuk hadir dan memberikan doa restu.
+
+Mohon maaf perihal undangan hanya di bagikan melalui pesan ini.
+
+Wassalamualaikum Wr. Wb.
+
+Terima Kasih..
+
+Hormat kami,
+Husen & Novi`;
+  }
+  const namaList=document.getElementById('daftarTamu').value.split('\n').filter(n=>n.trim()!='');
+  let hasil='';
+  namaList.forEach((nama,i)=>{
+    const link=linkDasar+encodeURIComponent(nama.trim());
+    const pesan=template.value.replace('{NAMA}',nama.trim()).replace('{LINK}',link);
+    const wa='https://wa.me/?text='+encodeURIComponent(pesan);
+    hasil+=`<div id="row-${i}" style="margin:8px 0;padding:10px;border:1px solid #cfe3f5;border-radius:12px;background:#fff"><b>${nama.trim()}</b><br><a href="${wa}" target="_blank" style="color:#0f4c81;font-weight:700">📲 Bagikan ke WhatsApp</a> | <button onclick="document.getElementById('row-${i}').remove()" style="background:#fee2e2;color:#b91c1c;border:1px solid #fecaca;border-radius:999px;padding:4px 10px;cursor:pointer">Hapus</button></div>`;
+  });
+  document.getElementById('hasilWA').innerHTML=hasil||'<p>Isi nama dulu bro</p>';
+};
 </script></body></html>
