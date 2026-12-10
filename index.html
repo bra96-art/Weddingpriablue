@@ -283,7 +283,35 @@ body.tema-silver .coverPenutup{background:linear-gradient(180deg,#111827,#6b7280
 <h3>4. RESEPSI</h3><label>Tanggal Resepsi</label><input id="admTglResepsi"><label>Jam Resepsi</label><input id="admJamResepsi"><label>Tempat Resepsi</label><input id="admTempatResepsi"><label>Alamat Resepsi</label><input id="admAlamatResepsi"><label>Link Maps Resepsi</label><input id="admLinkResepsi">
 <h3>5. TEKS</h3><label>Cover Invite</label><textarea id="admCoverInvite" rows="2"></textarea><label>Home Invite</label><textarea id="admHomeInvite" rows="2"></textarea><label>Sambutan</label><textarea id="admSambutan" rows="3"></textarea><label>Kata Galeri</label><textarea id="admKataSimpel" rows="2"></textarea><label>Judul Buku Tamu</label><input id="admJudulBukuTamu"><label>Sub Buku Tamu</label><textarea id="admSubBukuTamu" rows="2"></textarea><label>Penutup Simpel</label><textarea id="admPenutupSimple" rows="2"></textarea><label>Penutup</label><textarea id="admPenutup" rows="3"></textarea><label>Terjemah Ayat</label><textarea id="admAyat" rows="3"></textarea>
 <h3>6. DANA</h3><label>Nomor DANA</label><input id="admDana"><label>a.n. DANA</label><input id="admDanaNama">
-<h3>7. BAGIKAN KE TAMU VIA WHATSAPP</h3><p class="hint">Paste nama, 1 nama 1 baris. Klik Buat Link WA, langsung keluar link per tamu.</p><label>Daftar Nama Tamu</label><textarea id="daftarTamu" rows="6" placeholder="Ust.eris & partner&#10;Budi Santoso"></textarea><label>Pesan WA (bisa lu edit)</label><textarea id="pesanWA" rows="10"></textarea><button class="btn" onclick="buatLinkWA()">Buat Link WA</button><div id="hasilWA" style="margin-top:10px"></div>
+<h3>7. BAGIKAN KE TAMU VIA WHATSAPP</h3><p class="hint">Paste nama, 1 nama 1 baris. Klik Buat Link WA, langsung keluar link per tamu. Kotak Pesan WA di bawah udah ke isi, tinggal edit di situ.</p><label>Daftar Nama Tamu</label><textarea id="daftarTamu" rows="6" placeholder="Ust.eris & partner&#10;Budi Santoso"></textarea><label>Pesan WA (bisa lu edit) - {NAMA} dan {LINK} jangan di hapus ya bro</label><textarea id="pesanWA" rows="14">Undangan Embra & Novi
+
+Kepada Yth.
+Bapak/Ibu/Saudara/i
+
+{NAMA}
+
+Assalamualaikum Wr. Wb.
+
+Bismillahirahmanirrahim.
+Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i, teman sekaligus sahabat, untuk menghadiri acara pernikahan kami:
+
+Muhammad Husen
+&
+Siti Noviyani
+
+Berikut link untuk info lengkap dari acara kami :
+{LINK}
+
+Merupakan suatu kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan untuk hadir dan memberikan doa restu.
+
+Mohon maaf perihal undangan hanya di bagikan melalui pesan ini.
+
+Wassalamualaikum Wr. Wb.
+
+Terima Kasih..
+
+Hormat kami,
+Husen & Novi</textarea><button class="btn" onclick="buatLinkWA()">Buat Link WA</button><div id="hasilWA" style="margin-top:10px"></div>
 <button class="btn" onclick="simpanAdmin()">Simpan ke Firebase - Langsung ke Tamu</button><p class="hint">Buku tamu & hapus tamu ada di halaman undangan, tombol Hapus cuma muncul kalo buka ?admin=husain123</p></div>
 <div id="navBawah"><button class="active" onclick="ke('home',this)">⌂</button><button onclick="ke('couple',this)">♡</button><button onclick="ke('event',this)">◷</button><button onclick="ke('gallery',this)">▦</button><button onclick="ke('wishes',this)">✉</button><button onclick="ke('penutup',this)">✦</button></div><button id="adminBtn" onclick="bukaAdmin()">⚙</button><button id="musikBtn" onclick="toggleMusik()">♪</button><audio id="musik" loop preload="auto" src="lagu.mp3"></audio>
 <script type="module">
