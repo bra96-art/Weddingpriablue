@@ -59,7 +59,6 @@ input,textarea,select{width:100%;padding:12px;margin:8px 0;border:1.5px solid #8
 input:focus,textarea:focus,select:focus{outline:none;border-color:#1e6fb8}
 .kartu{background:#fff;border:1px solid #8ec9e8;border-left:4px solid #1e6fb8;border-radius:16px;padding:14px;margin:10px 0;text-align:left;line-height:1.7;width:100%}
 .kataSimpel{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:19px;line-height:1.8;color:#1e4a6b;margin:12px 4px;font-style:italic;border-left:2px solid #c9a86a;border-right:2px solid #c9a86a;padding:6px 14px}
-.danaLogo{display:inline-flex;align-items:center;gap:10px;background:#fff;border:2px solid #e8eef4;border-radius:999px;padding:6px 18px 6px 6px;box-shadow:0 6px 14px rgba(16,142,233,.18);margin-bottom:10px}
 #rekDana{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;letter-spacing:2px;color:#1e4a6b;display:block;margin:6px 0 2px;line-height:1.2;animation:danaGoyang 1.6s ease-in-out infinite}
 @keyframes danaGoyang{0%,100%{transform:translateY(0) rotate(0deg) scale(1)}25%{transform:translateY(-2px) rotate(-1.2deg) scale(1.03)}50%{transform:translateY(0) rotate(0deg) scale(1)}75%{transform:translateY(-2px) rotate(1.2deg) scale(1.03)}}
 #rekDanaNama{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:600;font-style:italic;color:#4a5a6a}
@@ -177,17 +176,35 @@ window.tutupAdmin=()=>$('adminModal').style.display='none';
 window.bukaAmplop=()=>{$('popupAmplop').style.display='flex'};
 window.tutupAmplop=()=>{$('popupAmplop').style.display='none'};
 window.salin=id=>{navigator.clipboard.writeText($(id).textContent.trim());alert('Tersalin')};
-window.saveKalender=()=>{let d=new Date('2026-12-20T09:00:00+07:00'),f=x=>x.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z',end=new Date(d.getTime()+7200000),ics='BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nUID:'+Date.now()+'@undangan\nDTSTAMP:'+f(new Date())+'\nDTSTART:'+f(d)+'\nDTEND:'+f(end)+'\nSUMMARY:Pernikahan Embra & Novi\nLOCATION:'+(cfg.tempatAkad||'')+' '+(cfg.alamatAkad||'')+'\nEND:VEVENT\nEND:VCALENDAR',b=new Blob([ics],{type:'text/calendar'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='pernikahan.ics';document.body.appendChild(a);a.click();a.remove()};
+window.saveKalender=()=>{
+  let start='20261220T020000Z', end='20261220T040000Z';
+  let text=encodeURIComponent('Pernikahan Embra & Novi');
+  let details=encodeURIComponent('Akad Nikah Embra & Novi. Acara di Kediaman Mempelai Wanita.');
+  let loc=encodeURIComponent((cfg.tempatAkad||'')+' '+(cfg.alamatAkad||''));
+  window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text='+text+'&dates='+start+'/'+end+'&details='+details+'&location='+loc,'_blank');
+};
 window.pilihHadir=(v,b)=>{$('hadir').value=v;document.querySelectorAll('.hadirBtn').forEach(x=>x.classList.remove('pilih'));b.classList.add('pilih')};
 window.kirim=async()=>{let n=$('nama').value.trim(),u=$('ucapan').value.trim();if(!n||!u)return alert('Isi nama & ucapan');await addDoc(collection(db,"tamu"),{nama:n,hadir:$('hadir').value,ucapan:u,waktu:new Date().toLocaleString('id-ID'),ts:Date.now()});$('ucapan').value='';alert('Makasih '+n)};
 window.hapusTamu=async(id)=>{if(confirm('Hapus?'))await deleteDoc(doc(db,"tamu",id))};
 onSnapshot(query(collection(db,"tamu"),orderBy("ts","desc")),s=>{let h='',hadir=0,tidak=0,total=0;s.forEach(d=>{let t=d.data();total++;if(t.hadir==='Hadir')hadir++;else tidak++;h+=`<div class="kartu" style="position:relative"><b>${t.nama}</b> - ${t.hadir==='Hadir'?'✓ Hadir':'Tidak Hadir'}<br>${t.ucapan}<br><small>${t.waktu}</small>${isAdmin?`<button onclick="hapusTamu('${d.id}')" style="position:absolute;top:8px;right:8px;background:#fee2e2;color:#b91c1c;border:1px solid #fecaca;border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer">Hapus</button>`:''}</div>`});animAngka(document.getElementById('rTotal'),total);animAngka(document.getElementById('rHadir'),hadir);animAngka(document.getElementById('rTidak'),tidak);$('list').innerHTML=h||'<p>Belum ada ucapan</p>'});
 window.bukaUndangan=e=>{if(e)e.stopPropagation();let cov=$('cover'),isi=$('isi');isi.style.display='block';$('navBawah').style.display='flex';$('musikBtn').style.display='block';if(isAdmin)$('adminBtn').style.display='block';window.scrollTo(0,0);cov.style.opacity='0';setTimeout(()=>cov.style.display='none',360);requestAnimationFrame(()=>{initReveal();initSpy()});$('musik').play().catch(()=>{});setTimeout(()=>{let s=$('galeriSlider');if(s){s.scrollLeft=s.clientWidth*0.82+14;updateGaleri3D()}},500)};
 window.toggleMusik=()=>{let a=$('musik');a.paused?a.play().catch(()=>{}):a.pause()};
-window.ke=(id,btn)=>{$(id).scrollIntoView({behavior:'smooth',block:'center'});document.querySelectorAll('#navBawah button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')};
+window.ke=(id,btn)=>{$(id).scrollIntoView({behavior:'smooth',block:'start'});document.querySelectorAll('#navBawah button').forEach(b=>b.classList.remove('active'));btn.classList.add('active')};
 const target=new Date('2026-12-20T09:00:00+07:00').getTime();setInterval(()=>{let s=Math.max(0,target-Date.now()),d=Math.floor(s/864e5),h=Math.floor(s/36e5)%24,m=Math.floor(s/6e4)%60,ss=Math.floor(s/1e3)%60;if($('d')){$('d').textContent=String(d).padStart(2,'0');$('h').textContent=String(h).padStart(2,'0');$('m').textContent=String(m).padStart(2,'0');$('s').textContent=String(ss).padStart(2,'0')}},1000);
 function initReveal(){let o=new IntersectionObserver(es=>{es.forEach(e=>{e.target.classList.toggle('show',e.isIntersecting)})},{threshold:.12});document.querySelectorAll('.lembar').forEach(el=>o.observe(el))}
-function initSpy(){let o=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){let ids=['home','couple','event','gallery','wishes','penutup'],idx=ids.indexOf(e.target.id);document.querySelectorAll('#navBawah button').forEach((b,i)=>b.classList.toggle('active',i===idx))}})},{threshold:.35});['home','couple','event','gallery','wishes','penutup'].forEach(id=>{let e=$(id);if(e)o.observe(e)})}
+function initSpy(){
+  const ids=['home','couple','event','gallery','wishes','penutup'];
+  function update(){
+    let cur=0;
+    ids.forEach((id,i)=>{
+      let el=document.getElementById(id);
+      if(el && el.getBoundingClientRect().top <= window.innerHeight*0.4) cur=i;
+    });
+    document.querySelectorAll('#navBawah button').forEach((b,i)=>b.classList.toggle('active',i===cur));
+  }
+  window.addEventListener('scroll',update,{passive:true});
+  update();
+}
 let last=0;document.addEventListener('pointerdown',e=>{let n=Date.now();if(n-last<180)return;last=n;let r=document.createElement('span');r.className='ripple';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';r.style.width='36px';r.style.height='36px';document.body.appendChild(r);setTimeout(()=>r.remove(),650);for(let i=0;i<4;i++){let c=document.createElement('span');c.className='cipratan';c.style.left=e.clientX+'px';c.style.top=e.clientY+'px';c.style.background=i%2?'#fff':'#1e6fb8';document.body.appendChild(c);let a=Math.random()*6.28,d=16+Math.random()*20;c.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d-8}px) scale(0)`,opacity:0}],{duration:400});setTimeout(()=>c.remove(),420)}},{passive:true});
 for(let i=0;i<4;i++){let h=document.createElement('span');h.className='hujan';h.style.left=Math.random()*100+'vw';h.style.animationDuration=(1.2+Math.random()*0.8)+'s';h.style.animationDelay=(-Math.random()*2)+'s';h.style.opacity=0.35+Math.random()*0.3;document.body.appendChild(h)}
 let sliderGaleri=$('galeriSlider');function updateGaleri3D(){if(!sliderGaleri)return;let w=sliderGaleri.clientWidth*0.82+14,idx=Math.round(sliderGaleri.scrollLeft/w),ri=idx-1;if(ri<0)ri=4;if(ri>4)ri=0;document.querySelectorAll('#galeriSlider img').forEach((im,i)=>im.classList.toggle('aktif',i===idx));document.querySelectorAll('#galeriDots span').forEach((d,i)=>d.classList.toggle('aktif',i===ri))}let gt=false;function loopG(){if(gt)return;gt=true;requestAnimationFrame(()=>{gt=false;if(!sliderGaleri)return;let w=sliderGaleri.clientWidth*0.82+14,mx=sliderGaleri.scrollWidth-sliderGaleri.clientWidth;if(sliderGaleri.scrollLeft<=10)sliderGaleri.scrollLeft=w*5;else if(sliderGaleri.scrollLeft>=mx-10)sliderGaleri.scrollLeft=w;updateGaleri3D()})}if(sliderGaleri){sliderGaleri.addEventListener('scroll',()=>{clearTimeout(window._gt);window._gt=setTimeout(loopG,80)},{passive:true});addEventListener('resize',updateGaleri3D,{passive:true});setTimeout(()=>{sliderGaleri.scrollLeft=sliderGaleri.clientWidth*0.82+14;updateGaleri3D()},300)}
