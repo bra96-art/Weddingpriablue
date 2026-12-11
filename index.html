@@ -98,7 +98,12 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#1e6fb8}
 @keyframes shimmer{0%{transform:translateX(-120%)}55%,100%{transform:translateX(120%)}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
-#btnFloatAmplop{position:fixed;right:16px;bottom:110px;z-index:9998;width:56px;height:56px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:26px;cursor:pointer;touch-action:none;user-select:none;box-shadow:0 4px 16px rgba(0,0,0,.28);border:2px solid rgba(255,255,255,.9);background:#0f4c81;color:#fff}
+#btnFloatAmplop{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:9998;width:26px;height:88px;border-radius:16px 0 0 16px;display:none;align-items:center;justify-content:center;cursor:pointer;touch-action:none;user-select:none;box-shadow:-4px 4px 16px rgba(0,0,0,.28);border:2px solid rgba(255,255,255,.9);border-right:none;background:#0f4c81;color:#fff;transition:width .25s ease,height .25s ease,border-radius .25s ease}
+#btnFloatAmplop.meluas{width:64px;height:64px;border-radius:50% 0 0 50%}
+#btnFloatAmplop svg{width:32px;height:32px;opacity:0;transform:scale(.6);transition:opacity .2s ease,transform .2s ease;pointer-events:none}
+#btnFloatAmplop.meluas svg{opacity:1;transform:scale(1)}
+#btnFloatAmplop:before{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:4px;height:36px;border-radius:99px;background:rgba(255,255,255,.85);opacity:1;transition:opacity .2s}
+#btnFloatAmplop.meluas:before{opacity:0}
 body.tema-sage .coverBox{background:linear-gradient(180deg,#14200f,#2f4428 55%,#c9a86a)!important;border-color:#c9a86a!important}
 body.tema-sage .lembar{background:linear-gradient(180deg,#fffdf7,#eef2e2 40%,#e8dcc0)!important;border-color:#2f4428!important;outline-color:#c9a86a!important}
 body.tema-sage .btn,body.tema-sage .saveBtn{background:linear-gradient(135deg,#1e2b1a,#2f4428 55%,#c9a86a)!important}
@@ -189,7 +194,7 @@ body.tema-ungu h2,body.tema-ungu .namaMempelai,body.tema-ungu #namaHome{color:#4
 body.tema-ungu .count div{border-color:#c4b5fd!important;background:#f5f3ff!important}
 body.tema-ungu .eventCard{border-color:#c4b5fd!important}
 body.tema-ungu .pin{background:linear-gradient(135deg,#4c1d95,#7c3aed,#a78bfa)!important}
-body.ungu input,body.tema-ungu textarea,body.tema-ungu select{border-color:#c4b5fd!important}
+body.tema-ungu input,body.tema-ungu textarea,body.tema-ungu select{border-color:#c4b5fd!important}
 body.tema-ungu .kartu{border-color:#c4b5fd!important;border-left-color:#7c3aed!important}
 body.tema-ungu .galeriDots span{background:#c4b5fd!important}
 body.tema-ungu .galeriDots span.aktif{background:#4c1d95!important}
@@ -314,7 +319,7 @@ Hormat kami,
 Husen & Novi</textarea><button class="btn" onclick="buatLinkWA()">Buat Link WA</button><div id="hasilWA" style="margin-top:10px"></div>
 <button class="btn" onclick="simpanAdmin()">Simpan ke Firebase - Langsung ke Tamu</button><p class="hint">Buku tamu & hapus tamu ada di halaman undangan, tombol Hapus cuma muncul kalo buka ?admin=husain123</p></div>
 <div id="navBawah"><button class="active" onclick="ke('home',this)">⌂</button><button onclick="ke('couple',this)">♡</button><button onclick="ke('event',this)">◷</button><button onclick="ke('gallery',this)">▦</button><button onclick="ke('wishes',this)">✉</button><button onclick="ke('penutup',this)">✦</button></div><button id="adminBtn" onclick="bukaAdmin()">⚙</button><button id="musikBtn" onclick="toggleMusik()">♪</button><audio id="musik" loop preload="auto" src="lagu.mp3"></audio>
-<div id="btnFloatAmplop" onclick="bukaDana(event)">💌</div>
+<div id="btnFloatAmplop" onclick="bukaDana(event)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 7l10 6 10-6"/><path d="M12 13.2l-1.8-1.4c-.7-.6-1.7.1-1.3.9.2.5.7.8 1.1 1.2l2 1.8 2-1.8c.4-.4.9-.7 1.1-1.2.4-.8-.6-1.5-1.3-.9L12 13.2z" fill="currentColor" stroke="none"/></svg></div>
 <script>
 window.bukaDana=function(e){if(e)e.stopPropagation();var p=document.getElementById('popupAmplop');if(p)p.style.display='flex';};
 window.tutupAmplop=function(){var p=document.getElementById('popupAmplop');if(p)p.style.display='none';};
@@ -458,33 +463,30 @@ Husen & Novi`;
     btn.style.color=cs.color;
   }
   ikutTema(); setInterval(ikutTema,1000);
-  var dragging=false,moved=false,startX=0,startY=0,startLeft=0,startTop=0;
-  btn.addEventListener('pointerdown',function(e){
-    dragging=true;moved=false;
-    var r=btn.getBoundingClientRect();
-    startX=e.clientX;startY=e.clientY;startLeft=r.left;startTop=r.top;
-  });
+  var startX=0, dragging=false, moved=false;
+  btn.addEventListener('pointerdown',function(e){ startX=e.clientX; dragging=true; moved=false; });
   btn.addEventListener('pointermove',function(e){
-    if(!dragging)return;
-    var dx=e.clientX-startX,dy=e.clientY-startY;
-    if(Math.abs(dx)>15||Math.abs(dy)>15)moved=true;
-    if(moved){
-      var x=startLeft+dx,y=startTop+dy;
-      x=Math.max(0,Math.min(x,innerWidth-56));
-      y=Math.max(0,Math.min(y,innerHeight-56));
-      btn.style.left=x+'px';btn.style.top=y+'px';btn.style.right='auto';btn.style.bottom='auto';
-    }
+    if(!dragging) return;
+    if(Math.abs(e.clientX-startX)>12){ moved=true; btn.classList.add('meluas'); }
   });
   btn.addEventListener('pointerup',function(){
     dragging=false;
-    var r=btn.getBoundingClientRect();
-    btn.style.left=r.left<innerWidth/2?'8px':(innerWidth-64)+'px';
-    if(moved){moved=false;btn.dataset.abaikan='1';setTimeout(function(){delete btn.dataset.abaikan;},400);}
+    if(moved){
+      setTimeout(function(){ btn.classList.remove('meluas'); },2000);
+      btn.dataset.abaikan='1';
+      setTimeout(function(){ delete btn.dataset.abaikan; },400);
+    }
   });
   btn.addEventListener('click',function(e){
-    if(btn.dataset.abaikan==='1'){e.stopPropagation();e.preventDefault();return;}
-    if(moved)return;
-    e.stopPropagation();window.bukaDana(e);
+    if(btn.dataset.abaikan==='1'){ e.stopPropagation(); e.preventDefault(); return; }
+    if(!btn.classList.contains('meluas')){
+      btn.classList.add('meluas');
+      e.stopPropagation(); e.preventDefault();
+      setTimeout(function(){ btn.classList.remove('meluas'); },2000);
+      return;
+    }
+    e.stopPropagation(); window.bukaDana(e);
+    btn.classList.remove('meluas');
   },true);
 })();
 </script>
