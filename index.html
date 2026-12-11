@@ -98,12 +98,12 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#1e6fb8}
 @keyframes shimmer{0%{transform:translateX(-120%)}55%,100%{transform:translateX(120%)}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
-/* ===== EDGE TIPIS BANGET 9px + NGIKUTIN TEMA FINAL ===== */
+/* ===== EDGE TIPIS BANGET 9px + AMPLop KECIL 38px + NGIKUTIN TEMA FINAL ===== */
 #btnFloatAmplop{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:9998;width:9px;height:60px;border-radius:8px 0 0 8px;display:none;align-items:center;justify-content:center;cursor:pointer;touch-action:none;user-select:none;box-shadow:-1px 1px 6px rgba(0,0,0,.18);border:1px solid rgba(255,255,255,.75);border-right:none;background:#0f4c81;color:#fff;transition:width .25s ease,height .25s ease,border-radius .25s ease;opacity:.9}
-#btnFloatAmplop.meluas{width:64px;height:64px;border-radius:50% 0 0 50%;opacity:1}
+#btnFloatAmplop.meluas{width:38px;height:38px;border-radius:50% 0 0 50%;opacity:1}
 #btnFloatAmplop:before{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:2px;height:22px;border-radius:99px;background:rgba(255,255,255,.9);transition:opacity .2s}
 #btnFloatAmplop.meluas:before{opacity:0}
-#btnFloatAmplop span{font-size:26px;opacity:0;transition:opacity .2s;line-height:1}
+#btnFloatAmplop span{font-size:18px;opacity:0;transition:opacity .2s;line-height:1}
 #btnFloatAmplop.meluas span{opacity:1}
 body.tema-sage #btnFloatAmplop{background:linear-gradient(135deg,#1e2b1a,#2f4428 55%,#c9a86a)!important}
 body.tema-hitam #btnFloatAmplop{background:linear-gradient(135deg,#050505,#1f2937 55%,#d4af37)!important}
@@ -332,20 +332,30 @@ Husen & Novi</textarea><button class="btn" onclick="buatLinkWA()">Buat Link WA</
 <div id="navBawah"><button class="active" onclick="ke('home',this)">⌂</button><button onclick="ke('couple',this)">♡</button><button onclick="ke('event',this)">◷</button><button onclick="ke('gallery',this)">▦</button><button onclick="ke('wishes',this)">✉</button><button onclick="ke('penutup',this)">✦</button></div><button id="adminBtn" onclick="bukaAdmin()">⚙</button><button id="musikBtn" onclick="toggleMusik()">♪</button><audio id="musik" loop preload="auto" src="lagu.mp3"></audio>
 <div id="btnFloatAmplop"><span>✉️</span></div>
 <script>
+var _habisTutup=false;
 window.bukaDana=function(e){if(e)e.stopPropagation();var p=document.getElementById('popupAmplop');if(p)p.style.display='flex';};
-window.tutupAmplop=function(){var p=document.getElementById('popupAmplop');if(p)p.style.display='none';};
+window.tutupAmplop=function(){
+  var p=document.getElementById('popupAmplop');if(p)p.style.display='none';
+  _habisTutup=true;
+  var b=document.getElementById('btnFloatAmplop');
+  if(b)b.classList.add('meluas');
+};
 window.bukaAmplop=window.bukaDana;
 (function(){
   var btn=document.getElementById('btnFloatAmplop');
   var startX=0,meluas=false;
-  function meluasin(){meluas=true;btn.classList.add('meluas')}
-  function tutupin(){meluas=false;btn.classList.remove('meluas')}
+  function meluasin(){meluas=true;_habisTutup=false;btn.classList.add('meluas')}
+  function tutupin(){meluas=false;_habisTutup=false;btn.classList.remove('meluas')}
+  function klikAmplop(){
+    if(!meluas){meluasin()}
+    else if(_habisTutup){tutupin()}
+    else{window.bukaDana()}
+  }
   btn.addEventListener('touchstart',function(e){startX=e.touches[0].clientX},{passive:true});
   btn.addEventListener('touchmove',function(e){var dx=startX-e.touches[0].clientX;if(dx>12&&!meluas)meluasin()},{passive:true});
-  btn.addEventListener('touchend',function(){if(!meluas)meluasin();else window.bukaDana()});
-  btn.addEventListener('click',function(e){e.stopPropagation();if(!meluas)meluasin();else window.bukaDana()});
-  document.addEventListener('click',function(e){if(meluas&&!btn.contains(e.target)&&!document.getElementById('popupAmplop').contains(e.target))tutupin()});
-  document.getElementById('popupAmplop').addEventListener('click',function(e){if(e.target.id==='popupAmplop'){window.tutupAmplop();tutupin()}});
+  btn.addEventListener('touchend',function(){klikAmplop()});
+  btn.addEventListener('click',function(e){e.stopPropagation();klikAmplop()});
+  document.getElementById('popupAmplop').addEventListener('click',function(e){if(e.target.id==='popupAmplop'){window.tutupAmplop();meluas=true;btn.classList.add('meluas')}});
 })();
 </script>
 <script type="module">
