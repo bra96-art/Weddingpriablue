@@ -341,7 +341,7 @@ window.tutupAmplop=function(){
 window.bukaAmplop=window.bukaDana;
 (function(){
   var btn=document.getElementById('btnFloatAmplop');
-  var startX=0,meluas=false;
+  var startX=0,meluas=false,lastSlide=0;
   function meluasin(){meluas=true;btn.classList.add('meluas')}
   function tutupin(){meluas=false;btn.classList.remove('meluas')}
   function klikAmplop(){
@@ -349,9 +349,15 @@ window.bukaAmplop=window.bukaDana;
     else{window.bukaDana()}
   }
   btn.addEventListener('touchstart',function(e){startX=e.touches[0].clientX},{passive:true});
-  btn.addEventListener('touchmove',function(e){var dx=startX-e.touches[0].clientX;if(dx>12&&!meluas)meluasin()},{passive:true});
-  btn.addEventListener('touchend',function(){klikAmplop()});
-  btn.addEventListener('click',function(e){e.stopPropagation();klikAmplop()});
+  btn.addEventListener('touchmove',function(e){
+    var dx=startX-e.touches[0].clientX;
+    if(dx>12&&!meluas){meluasin();lastSlide=Date.now()}
+  },{passive:true});
+  btn.addEventListener('click',function(e){
+    e.stopPropagation();
+    if(Date.now()-lastSlide<400)return;
+    klikAmplop();
+  });
   document.getElementById('popupAmplop').addEventListener('click',function(e){
     if(e.target.id==='popupAmplop'){window.tutupAmplop();meluas=false;btn.classList.remove('meluas')}
   });
