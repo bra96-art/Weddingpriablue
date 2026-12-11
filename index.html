@@ -84,7 +84,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:#1e6fb8}
 #adminModal label{display:block;margin-top:12px;font-size:13px;color:#1e4a6b;font-weight:600}
 #adminModal h3{background:#eef6ff;color:#0f4c81;padding:10px 12px;border-radius:12px;margin:22px 0 6px;font-size:15px;border:1px solid #cfe3f5}
 #adminModal .hint{font-size:12px;color:#64748b;margin:2px 0 6px;line-height:1.5}
-#popupAmplop{display:none;position:fixed;inset:0;background:rgba(15,76,129,.65);z-index:3000;align-items:center;justify-content:center;padding:20px}
+#popupAmplop{display:none;position:fixed;inset:0;background:rgba(15,76,129,.65);z-index:9999;align-items:center;justify-content:center;padding:20px}
 .popupBox{background:#fff;border-radius:20px;padding:24px 18px;max-width:420px;width:100%;text-align:center;border:2px solid #c9a86a;box-shadow:0 20px 40px rgba(0,0,0,.3)}
 .ripple{position:fixed;border-radius:50%;background:radial-gradient(circle,rgba(58,154,217,.8),transparent 70%);transform:translate(-50%,-50%) scale(0);animation:water .6s ease-out forwards;pointer-events:none;z-index:9999}
 @keyframes water{to{transform:translate(-50%,-50%) scale(3);opacity:0}}
@@ -189,7 +189,7 @@ body.tema-ungu h2,body.tema-ungu .namaMempelai,body.tema-ungu #namaHome{color:#4
 body.tema-ungu .count div{border-color:#c4b5fd!important;background:#f5f3ff!important}
 body.tema-ungu .eventCard{border-color:#c4b5fd!important}
 body.tema-ungu .pin{background:linear-gradient(135deg,#4c1d95,#7c3aed,#a78bfa)!important}
-body.tema-ungu input,body.tema-ungu textarea,body.tema-ungu select{border-color:#c4b5fd!important}
+body.ungu input,body.tema-ungu textarea,body.tema-ungu select{border-color:#c4b5fd!important}
 body.tema-ungu .kartu{border-color:#c4b5fd!important;border-left-color:#7c3aed!important}
 body.tema-ungu .galeriDots span{background:#c4b5fd!important}
 body.tema-ungu .galeriDots span.aktif{background:#4c1d95!important}
@@ -314,7 +314,12 @@ Hormat kami,
 Husen & Novi</textarea><button class="btn" onclick="buatLinkWA()">Buat Link WA</button><div id="hasilWA" style="margin-top:10px"></div>
 <button class="btn" onclick="simpanAdmin()">Simpan ke Firebase - Langsung ke Tamu</button><p class="hint">Buku tamu & hapus tamu ada di halaman undangan, tombol Hapus cuma muncul kalo buka ?admin=husain123</p></div>
 <div id="navBawah"><button class="active" onclick="ke('home',this)">⌂</button><button onclick="ke('couple',this)">♡</button><button onclick="ke('event',this)">◷</button><button onclick="ke('gallery',this)">▦</button><button onclick="ke('wishes',this)">✉</button><button onclick="ke('penutup',this)">✦</button></div><button id="adminBtn" onclick="bukaAdmin()">⚙</button><button id="musikBtn" onclick="toggleMusik()">♪</button><audio id="musik" loop preload="auto" src="lagu.mp3"></audio>
-<div id="btnFloatAmplop">💌</div>
+<div id="btnFloatAmplop" onclick="bukaDana(event)">💌</div>
+<script>
+window.bukaDana=function(e){if(e)e.stopPropagation();var p=document.getElementById('popupAmplop');if(p)p.style.display='flex';};
+window.tutupAmplop=function(){var p=document.getElementById('popupAmplop');if(p)p.style.display='none';};
+window.bukaAmplop=window.bukaDana;
+</script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, doc, setDoc, onSnapshot, collection, addDoc, deleteDoc, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -352,8 +357,6 @@ onSnapshot(doc(db,"settings","config"),s=>{if(s.exists()){cfg={...cfg,...s.data(
 window.simpanAdmin=async()=>{try{const map={admBgTema:'bgTema',admNamaCover:'namaCover',admNamaPria:'namaPria',admOrtuPria:'ortuPria',admNamaWanita:'namaWanita',admOrtuWanita:'ortuWanita',admTglSyukuran:'tglSyukuran',admJamSyukuran:'jamSyukuran',admTempatSyukuran:'tempatSyukuran',admAlamatSyukuran:'alamatSyukuran',admLinkSyukuran:'linkSyukuran',admKetSyukuran:'ketSyukuran',admTglAkad:'tglAkad',admJamAkad:'jamAkad',admTempatAkad:'tempatAkad',admAlamatAkad:'alamatAkad',admLinkAkad:'linkAkad',admTglResepsi:'tglResepsi',admJamResepsi:'jamResepsi',admTempatResepsi:'tempatResepsi',admAlamatResepsi:'alamatResepsi',admLinkResepsi:'linkResepsi',admCoverInvite:'coverInvite',admHomeInvite:'homeInvite',admSambutan:'sambutan',admKataSimpel:'kataSimpel',admJudulBukuTamu:'judulBukuTamu',admSubBukuTamu:'subBukuTamu',admPenutupSimple:'penutupSimple',admPenutup:'penutup',admAyat:'ayat',admDana:'dana',admDanaNama:'danaNama'};let out={};for(let k in map)out[map[k]]=$(k).value.trim();await setDoc(doc(db,"settings","config"),out);alert('Tersimpan! Langsung berubah ke tamu bro')}catch(e){alert('GAGAL SIMPEN: '+e.message)}};
 window.bukaAdmin=()=>$('adminModal').style.display='block';
 window.tutupAdmin=()=>$('adminModal').style.display='none';
-window.bukaAmplop=()=>{$('popupAmplop').style.display='flex'};
-window.tutupAmplop=()=>{$('popupAmplop').style.display='none'};
 window.salin=id=>{navigator.clipboard.writeText($(id).textContent.trim());alert('Tersalin')};
 window.saveKalender=()=>{
   let old=document.getElementById('popKalender');if(old)old.remove();
@@ -446,48 +449,43 @@ Husen & Novi`;
 </script>
 <script>
 (function(){
-  const btn=document.getElementById('btnFloatAmplop');
+  var btn=document.getElementById('btnFloatAmplop');
   if(!btn) return;
   function ikutTema(){
-    const b=document.querySelector('.btn'); if(!b)return;
-    const cs=getComputedStyle(b);
+    var b=document.querySelector('.btn'); if(!b)return;
+    var cs=getComputedStyle(b);
     btn.style.background=cs.backgroundImage!=='none'?cs.backgroundImage:cs.backgroundColor;
     btn.style.color=cs.color;
   }
-  ikutTema(); setInterval(ikutTema,800);
-  new MutationObserver(ikutTema).observe(document.body,{attributes:true,childList:true,subtree:true});
-  let dragging=false,moved=false,startX=0,startY=0,startLeft=0,startTop=0;
-  btn.addEventListener('pointerdown',e=>{
+  ikutTema(); setInterval(ikutTema,1000);
+  var dragging=false,moved=false,startX=0,startY=0,startLeft=0,startTop=0;
+  btn.addEventListener('pointerdown',function(e){
     dragging=true;moved=false;
-    const r=btn.getBoundingClientRect();
-    startX=e.clientX; startY=e.clientY;
-    startLeft=r.left; startTop=r.top;
-    try{btn.setPointerCapture(e.pointerId)}catch(err){}
+    var r=btn.getBoundingClientRect();
+    startX=e.clientX;startY=e.clientY;startLeft=r.left;startTop=r.top;
   });
-  btn.addEventListener('pointermove',e=>{
+  btn.addEventListener('pointermove',function(e){
     if(!dragging)return;
-    const dx=e.clientX-startX, dy=e.clientY-startY;
-    if(Math.abs(dx)>12||Math.abs(dy)>12) moved=true;
+    var dx=e.clientX-startX,dy=e.clientY-startY;
+    if(Math.abs(dx)>15||Math.abs(dy)>15)moved=true;
     if(moved){
-      let x=startLeft+dx, y=startTop+dy;
+      var x=startLeft+dx,y=startTop+dy;
       x=Math.max(0,Math.min(x,innerWidth-56));
       y=Math.max(0,Math.min(y,innerHeight-56));
-      btn.style.left=x+'px'; btn.style.top=y+'px';
-      btn.style.right='auto'; btn.style.bottom='auto';
+      btn.style.left=x+'px';btn.style.top=y+'px';btn.style.right='auto';btn.style.bottom='auto';
     }
   });
-  btn.addEventListener('pointerup',e=>{
+  btn.addEventListener('pointerup',function(){
     dragging=false;
-    const r=btn.getBoundingClientRect();
+    var r=btn.getBoundingClientRect();
     btn.style.left=r.left<innerWidth/2?'8px':(innerWidth-64)+'px';
+    if(moved){moved=false;btn.dataset.abaikan='1';setTimeout(function(){delete btn.dataset.abaikan;},400);}
   });
-  btn.addEventListener('pointercancel',()=>{dragging=false});
-  btn.addEventListener('click',()=>{
-    if(moved) return;
-    const pop=document.getElementById('popupAmplop');
-    if(pop) pop.style.display='flex';
-    else if(typeof window.bukaAmplop==='function') window.bukaAmplop();
-  });
+  btn.addEventListener('click',function(e){
+    if(btn.dataset.abaikan==='1'){e.stopPropagation();e.preventDefault();return;}
+    if(moved)return;
+    e.stopPropagation();window.bukaDana(e);
+  },true);
 })();
 </script>
 </body></html>
