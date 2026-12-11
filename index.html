@@ -443,9 +443,11 @@ Husen & Novi`;
   document.getElementById('daftarTamu').addEventListener('input',e=>localStorage.setItem('waDaftar',e.target.value));
   document.getElementById('pesanWA').addEventListener('input',e=>localStorage.setItem('waPesan',e.target.value));
 })();
-// TOMBOL MELAYANG AMPL0P - IKUT TEMA, BISA DIGESER
+</script>
+<script>
 (function(){
-  const btn=document.getElementById('btnFloatAmplop'); if(!btn)return;
+  const btn=document.getElementById('btnFloatAmplop');
+  if(!btn) return;
   function ikutTema(){
     const b=document.querySelector('.btn'); if(!b)return;
     const cs=getComputedStyle(b);
@@ -454,9 +456,38 @@ Husen & Novi`;
   }
   ikutTema(); setInterval(ikutTema,800);
   new MutationObserver(ikutTema).observe(document.body,{attributes:true,childList:true,subtree:true});
-  let dragging=false,moved=false,startX=0,startY=0;
-  btn.addEventListener('pointerdown',e=>{dragging=true;moved=false;startX=e.clientX-btn.offsetLeft;startY=e.clientY-btn.offsetTop;btn.setPointerCapture(e.pointerId);});
-  btn.addEventListener('pointermove',e=>{if(!dragging)return;let x=e.clientX-startX,y=e.clientY-startY;x=Math.max(0,Math.min(x,innerWidth-56));y=Math.max(0,Math.min(y,innerHeight-56));if(Math.abs(e.clientX-startX)>5||Math.abs(e.clientY-startY)>5)moved=true;btn.style.left=x+'px';btn.style.top=y+'px';btn.style.right='auto';btn.style.bottom='auto';});
-  btn.addEventListener('pointerup',e=>{dragging=false;const r=btn.getBoundingClientRect();btn.style.left=r.left<innerWidth/2?'8px':(innerWidth-64)+'px';if(!moved){bukaAmplop();}});
+  let dragging=false,moved=false,startX=0,startY=0,startLeft=0,startTop=0;
+  btn.addEventListener('pointerdown',e=>{
+    dragging=true;moved=false;
+    const r=btn.getBoundingClientRect();
+    startX=e.clientX; startY=e.clientY;
+    startLeft=r.left; startTop=r.top;
+    try{btn.setPointerCapture(e.pointerId)}catch(err){}
+  });
+  btn.addEventListener('pointermove',e=>{
+    if(!dragging)return;
+    const dx=e.clientX-startX, dy=e.clientY-startY;
+    if(Math.abs(dx)>12||Math.abs(dy)>12) moved=true;
+    if(moved){
+      let x=startLeft+dx, y=startTop+dy;
+      x=Math.max(0,Math.min(x,innerWidth-56));
+      y=Math.max(0,Math.min(y,innerHeight-56));
+      btn.style.left=x+'px'; btn.style.top=y+'px';
+      btn.style.right='auto'; btn.style.bottom='auto';
+    }
+  });
+  btn.addEventListener('pointerup',e=>{
+    dragging=false;
+    const r=btn.getBoundingClientRect();
+    btn.style.left=r.left<innerWidth/2?'8px':(innerWidth-64)+'px';
+  });
+  btn.addEventListener('pointercancel',()=>{dragging=false});
+  btn.addEventListener('click',()=>{
+    if(moved) return;
+    const pop=document.getElementById('popupAmplop');
+    if(pop) pop.style.display='flex';
+    else if(typeof window.bukaAmplop==='function') window.bukaAmplop();
+  });
 })();
-</script></body></html>
+</script>
+</body></html>
